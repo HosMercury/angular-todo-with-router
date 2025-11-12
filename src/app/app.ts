@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
+import { Todos } from './todos/components/todos/todos';
+import { Header } from './layout/header/header';
+import { Footer } from './layout/footer/footer';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Header, Footer],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('td');
-}
+export class App {}

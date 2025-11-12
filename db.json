@@ -1,0 +1,6 @@
+{
+  "todos": [
+    { "id": 1, "text": "Buy milk", "completed": false, "date": "2-4-2025" },
+    { "id": 2, "text": "Learn Angular", "completed": true, "date": "2-5-2025" }
+  ]
+}

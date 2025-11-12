@@ -1,0 +1,7 @@
+<ul>
+  @for( todo of todos() ; track todo.id){
+  <li>
+    <a routerLink="/todos/{{ todo.id }}"> {{ todo.id }} : {{ todo.text }}</a>
+  </li>
+  }
+</ul>

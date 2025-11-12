@@ -1,0 +1,11 @@
+@if(todo(); as t) {
+<h1>Todo : {{ t.text }}</h1>
+<hr />
+
+<div>
+  <h2>Completed :</h2>
+  <p>{{ t.completed ? 'Yes' : 'No' }}</p>
+</div>
+
+<p>{{ t.date }}</p>
+}
