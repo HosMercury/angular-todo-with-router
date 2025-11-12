@@ -1,12 +1,22 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Todo } from '../../todos.service';
+
+export interface Todo {
+  id: number;
+  text: string;
+  completed: boolean;
+  date: Date;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class TodoService {
   private readonly http = inject(HttpClient);
+
+  getTodos() {
+    return this.http.get<Todo>(`/api/todos`);
+  }
 
   getTodo(id: number) {
     return this.http.get<Todo>(`/api/todos/${id}`);
@@ -21,5 +31,9 @@ export class TodoService {
       completed: false,
     };
     return this.http.post('/api/todos', newTodo);
+  }
+
+  markCompleted(id: number | undefined) {
+    return this.http.patch<Todo>('/api/todos/' + id, { completed: true });
   }
 }

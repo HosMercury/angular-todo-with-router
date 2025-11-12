@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TodoService } from '../../pages/todo-page/todo.service';
+import { TodoService } from '../../todo.service';
 import { Router } from '@angular/router';
 
 @Component({

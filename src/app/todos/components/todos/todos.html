@@ -1,7 +1,7 @@
 <ul>
   @for( todo of todos() ; track todo.id){
   <li>
-    <a routerLink="/todos/{{ todo.id }}"> {{ todo.id }} : {{ todo.text }}</a>
+    <app-todo-item [todo]="todo" (markCompleted)="markCompleted(todo.id)" />
   </li>
   }
 </ul>

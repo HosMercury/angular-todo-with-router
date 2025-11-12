@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Todo } from '../../todos.service';
+import { Todo } from '../../todo.service';
 
 @Component({
   selector: 'app-todo',

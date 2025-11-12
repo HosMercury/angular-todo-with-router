@@ -1,0 +1,6 @@
+<div>
+  <li>{{ todo().id }}: {{ todo().text }}</li>
+  @if(!todo().completed) {
+  <button (click)="onMarkCompleted()">Mark complete</button>
+  }
+</div>
