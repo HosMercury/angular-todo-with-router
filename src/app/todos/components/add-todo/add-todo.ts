@@ -1,0 +1,32 @@
+import { Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TodoService } from '../../pages/todo-page/todo.service';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-add-todo',
+  imports: [ReactiveFormsModule],
+  templateUrl: './add-todo.html',
+  styleUrl: './add-todo.css',
+})
+export class AddTodo {
+  private api = inject(TodoService);
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+
+  form = this.fb.group({
+    text: ['', Validators.required],
+    date: ['', Validators.required],
+  });
+
+  onSubmit() {
+    if (this.form.valid) {
+      const { text, date } = this.form.value;
+      this.api.addTodo(text!, new Date(date!)).subscribe((t) => t);
+      this.form.reset();
+      this.router.navigate(['/']);
+    } else {
+      this.form.markAllAsTouched();
+    }
+  }
+}

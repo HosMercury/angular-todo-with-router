@@ -1,0 +1,23 @@
+<h1>Add todo</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <input
+    type="text"
+    formControlName="text"
+    [class.invalid]="form.controls.text.invalid && form.controls.date.touched"
+  />
+  @if(form.controls.text.invalid&& form.controls.date.touched) {
+  <small class="alert">⚠️ Todo text is required</small>
+  }
+
+  <input
+    type="date"
+    formControlName="date"
+    [class.invalid]="form.controls.date.invalid && form.controls.date.touched"
+  />
+  @if(form.controls.date.invalid&& form.controls.date.touched) {
+  <small class="alert">⚠️ Todo date is required</small>
+  }
+
+  <button type="submit">Add todo</button>
+</form>

@@ -15,3 +15,11 @@ a:hover,
 a:focus {
   text-decoration: underline; /* keep affordance */
 }
+
+.invalid {
+  border: 1px solid red;
+}
+
+.alert {
+  color: red;
+}

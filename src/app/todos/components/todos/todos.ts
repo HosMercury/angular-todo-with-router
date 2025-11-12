@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { Todo, TodosService } from './todos.service';
+import { Todo, TodosService } from '../../todos.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TodoComponent } from '../todo/todo';
-import { RouterLink } from "@angular/router";
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-todos',

@@ -1,6 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { TodoService } from './todo.service';
-import { Todo } from '../../components/todos/todos.service';
+import { Todo } from '../../todos.service';
 import { TodoComponent } from '../../components/todo/todo';
 
 @Component({
