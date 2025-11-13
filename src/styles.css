@@ -1,4 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+/* PrimeIcons */
+@import 'primeicons/primeicons.css';
+
+/* your existing global styles below ... */
+
 html,
 body,
 * {
@@ -22,10 +26,4 @@ a:focus {
 
 .alert {
   color: red;
-}
-
-button {
-  border-radius: 5px;
-  padding: 2px;
-  cursor: pointer;
 }

@@ -2,6 +2,7 @@
 
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
   <input
+    pInputText
     type="text"
     formControlName="text"
     [class.invalid]="form.controls.text.invalid && form.controls.date.touched"
@@ -10,8 +11,7 @@
   <small class="alert">⚠️ Todo text is required</small>
   }
 
-  <input
-    type="date"
+  <p-datepicker
     formControlName="date"
     [class.invalid]="form.controls.date.invalid && form.controls.date.touched"
   />
@@ -19,5 +19,5 @@
   <small class="alert">⚠️ Todo date is required</small>
   }
 
-  <button type="submit">Add todo</button>
+  <button pButton ype="submit" label="Add Todo"></button>
 </form>
