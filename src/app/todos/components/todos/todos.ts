@@ -13,8 +13,4 @@ export class Todos {
   private api = inject(TodoService);
 
   todos = toSignal(this.api.getTodos(), { initialValue: [] as Todo[] });
-
-  markCompleted(id: number | undefined) {
-    return this.api.markCompleted(id).subscribe(() => {});
-  }
 }

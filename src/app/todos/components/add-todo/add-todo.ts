@@ -15,7 +15,7 @@ export class AddTodo {
   private router = inject(Router);
 
   form = this.fb.group({
-    text: ['', Validators.required],
+    text: ['', [Validators.required, Validators.pattern(/\S/)]],
     date: ['', Validators.required],
   });
 

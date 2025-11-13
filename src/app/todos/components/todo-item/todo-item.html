@@ -1,6 +1,8 @@
+@if(localTodo(); as t) {
 <div>
-  <li>{{ todo().id }}: {{ todo().text }}</li>
-  @if(!todo().completed) {
-  <button (click)="onMarkCompleted()">Mark complete</button>
+  <li>{{ t.id }}: {{ t.text }}</li>
+  @if(!t.completed) {
+  <button (click)="makeCompleted()">Mark complete</button>
   }
 </div>
+}

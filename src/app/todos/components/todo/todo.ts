@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { Todo } from '../../todo.service';
 
 @Component({
@@ -9,4 +9,5 @@ import { Todo } from '../../todo.service';
 })
 export class TodoComponent {
   todo = input.required<Todo | undefined>();
+  localTodo = signal(this.todo);
 }

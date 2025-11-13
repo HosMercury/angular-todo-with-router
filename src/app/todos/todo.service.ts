@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 
 export interface Todo {
-  id: number;
+  id: string;
   text: string;
   completed: boolean;
   date: Date;
@@ -14,8 +15,8 @@ export interface Todo {
 export class TodoService {
   private readonly http = inject(HttpClient);
 
-  getTodos() {
-    return this.http.get<Todo>(`/api/todos`);
+  getTodos(): Observable<Todo[]> {
+    return this.http.get<Todo[]>(`/api/todos`);
   }
 
   getTodo(id: number) {
@@ -23,7 +24,7 @@ export class TodoService {
   }
 
   addTodo(text: string, date: Date) {
-    const id = Math.floor(1000 + Math.random() * 9000);
+    const id = Math.floor(1000 + Math.random() * 9000).toString();
     let newTodo: Todo = {
       text,
       date,
@@ -33,7 +34,7 @@ export class TodoService {
     return this.http.post('/api/todos', newTodo);
   }
 
-  markCompleted(id: number | undefined) {
+  markCompleted(id: string | undefined) {
     return this.http.patch<Todo>('/api/todos/' + id, { completed: true });
   }
 }

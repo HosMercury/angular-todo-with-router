@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { Todo, TodoService } from '../../todo.service';
 
 @Component({
@@ -10,9 +10,21 @@ import { Todo, TodoService } from '../../todo.service';
 export class TodoItem {
   todo = input.required<Todo>();
   api = inject(TodoService);
-  markCompleted = output<Todo>();
 
-  onMarkCompleted() {
-    this.markCompleted.emit(this.todo());
+  localTodo = signal<Todo | null>(null);
+
+  constructor() {
+    effect(() => {
+      this.localTodo.set({ ...this.todo() });
+    });
+  }
+
+  makeCompleted() {
+    const local = this.localTodo();
+    if (!local || local == null) return;
+
+    this.api
+      .markCompleted(local.id )
+      .subscribe((serverTodo) => this.localTodo.set(serverTodo));
   }
 }

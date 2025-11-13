@@ -6,7 +6,7 @@
     formControlName="text"
     [class.invalid]="form.controls.text.invalid && form.controls.date.touched"
   />
-  @if(form.controls.text.invalid&& form.controls.date.touched) {
+  @if(form.controls.text.invalid&& form.controls.text.touched) {
   <small class="alert">⚠️ Todo text is required</small>
   }
 
